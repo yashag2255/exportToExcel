@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<manifest>
+  <control namespace="eurasia" constructor="excelexport" version="0.0.4" display-name-key="Export to Excel" description-key="Provides a Custom Control Framework component that lets Canvas and Model-driven apps export JSON-formatted data to an .xlsx file via a configurable button. Supports design-time customization of button text, dimensions, colors, fonts, and border styling, as well as setting the export filename." control-type="standard" api-version="1.3.18">
+    <property name="dataToExport" display-name-key="Data to Export" description-key="JSON-formatted data to export (e.g. [{&quot;Name&quot;:&quot;Alice&quot;,&quot;Age&quot;:30}])" of-type="SingleLine.Text" usage="input" required="true"/>
+    <property name="ButtonText" display-name-key="Button Text" description-key="Text to display (e.g. Export to Excel)" of-type="SingleLine.Text" usage="input" required="true" default-value="Export to Excel"/>
+    <property name="FileName" display-name-key="Exported File Name" description-key="Name of the exported Excel file without extension (e.g. MyDataExport)" of-type="SingleLine.Text" usage="input" required="true" default-value="exportResult"/>
+    <property name="TextColor" display-name-key="Color" description-key="Color (e.g. #0078D4, red, or 8-digit hex for transparency like #FF0078D4)" of-type="SingleLine.Text" usage="input" required="true" default-value="white"/>
+    <property name="TextSize" display-name-key="Font Size" description-key="Font (e.g. 16)" of-type="SingleLine.Text" usage="input" required="true" default-value="16"/>
+    <property name="Font" display-name-key="Font" description-key="Font for the button text (e.g. Arial, Segoe UI, sans-serif)" of-type="SingleLine.Text" usage="input" required="true" default-value="Segoe UI"/>
+    <property name="BackgroundColor" display-name-key="Background Color" description-key="Background color for the button (e.g. #FFFFFF, blue, or 8-digit hex with transparency like #80FFFFFF)" of-type="SingleLine.Text" usage="input" required="true" default-value="blue"/>
+    <property name="PressedFill" display-name-key="Pressed Fill" description-key="Fill color while actively pressing or selecting the visual (e.g. #FFFFFF, blue, or 8-digit hex with transparency like #80FFFFFF)" of-type="SingleLine.Text" usage="input" required="true" default-value="darkblue"/>
+    <property name="HoverFill" display-name-key="Hover Fill" description-key="Fill color while hovering over the visual (e.g. #FFFFFF, blue, or 8-digit hex with transparency like #80FFFFFF)" of-type="SingleLine.Text" usage="input" required="true" default-value="lightblue"/>
+    <property name="borderRadius" display-name-key="Border Radius" description-key="Border radius (e.g. 4)" of-type="SingleLine.Text" usage="input" required="true" default-value="10"/>
+    <property name="borderColor" display-name-key="Border Color" description-key="Border color (e.g. #0078D4, red, or 8-digit hex for transparency like #00FF78D4)" of-type="SingleLine.Text" usage="input" required="true" default-value="black"/>
+    <property name="borderWidth" display-name-key="Border Width" description-key="Width of the border (e.g. 2)" of-type="SingleLine.Text" usage="input" required="true" default-value="0"/>
+    <resources>
+      <code path="bundle.js" order="1"/>
+    </resources>
+    <feature-usage/>
+    <built-by name="pac" version="1.46.1"/>
+  </control>
+</manifest>

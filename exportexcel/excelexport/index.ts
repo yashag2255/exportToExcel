@@ -1,135 +1,118 @@
 import {IInputs, IOutputs} from "./generated/ManifestTypes";
-import { Injectable } from '@angular/core';
 import * as XLSX from 'xlsx';
 
-const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
-const EXCEL_EXTENSION = '.xlsx';
-
 export class excelexport implements ComponentFramework.StandardControl<IInputs, IOutputs> {
-	private button: HTMLButtonElement;
-	private filename:string;
-	private _notifyOutputChanged: () => void;
-	private printable:string;
-	private testss:JSON;
+    private button!: HTMLButtonElement;
+    private container!: HTMLDivElement;
+    private printable: string = "[]";
+    private filename: string = "export.xlsx";
+    private defaultFill: string = "";
+    private hoverFill: string = "";
+    private pressedFill: string = "";
 
-	/**
-	 * Empty constructor.
-	 */
-	constructor()
-	{
+    constructor() {}
 
-	}
+    public init(
+        context: ComponentFramework.Context<IInputs>,
+        _notifyOutputChanged: () => void,
+        _state: ComponentFramework.Dictionary,
+        container: HTMLDivElement
+    ): void {
+        // track resize
+        context.mode.trackContainerResize(true);
 
-	/**
-	 * Used to initialize the control instance. Controls can kick off remote server calls and other initialization actions here.
-	 * Data-set values are not initialized here, use updateView.
-	 * @param context The entire property bag available to control via Context Object; It contains values as set up by the customizer mapped to property names defined in the manifest, as well as utility functions.
-	 * @param notifyOutputChanged A callback method to alert the framework that the control has new outputs ready to be retrieved asynchronously.
-	 * @param state A piece of data that persists in one session for a single user. Can be set at any point in a controls life cycle by calling 'setControlState' in the Mode interface.
-	 * @param container If a control is marked control-type='standard', it will receive an empty div element within which it can render its content.
-	 */
-	public init(context: ComponentFramework.Context<IInputs>, notifyOutputChanged: () => void, state: ComponentFramework.Dictionary, container:HTMLDivElement)
-	{
-		// Add control initialization code
-		this.button = document.createElement("button");
-		// Get the localized string from localized string
-		if(context.parameters.ButtonText.raw)
-		{
-			this.button.innerHTML = context.parameters.ButtonText.raw;
-		}
-		this.button.classList.add("SimpleIncrement_Button_Style");
-		if(context.parameters.BackgroundColor.raw){
-			this.button.style.backgroundColor = context.parameters.BackgroundColor.raw;
-		}; 
-		if(context.parameters.TextColor.raw)
-		{
-			this.button.style.color = context.parameters.TextColor.raw;
-		};
-		if(context.parameters.TextSize.raw)
-		{
-			this.button.style.fontSize = context.parameters.TextSize.raw;
-		};
-		if(context.parameters.Font.raw)
-		{
-			this.button.style.fontFamily = context.parameters.Font.raw;
-		};
-		this._notifyOutputChanged = notifyOutputChanged;
-		//this.button.addEventListener("click", (event) => { this._value = this._value + 1; this._notifyOutputChanged();});
-		this.button.addEventListener("click", this.onButtonClick.bind(this));
-		// Adding the label and button created to the container DIV.
-		this.button.style.width = container.style.width;
-		if(context.parameters.ButtonHeight.raw)
-		{
-			this.button.style.height = context.parameters.ButtonHeight.raw + "px";
-		};
+        // create button
+        this.button = document.createElement("button");
+        this.button.style.display = "block";
+        this.button.style.boxSizing = "border-box";
+        this.button.style.width = "100%";
+        this.button.style.height = "100%";
+        this.button.style.padding = "0";
+        this.button.style.margin = "0";
+        this.button.style.cursor = "pointer";
 
-		container.id = "containerid";
-		container.appendChild(this.button);
-	}
+        // click event
+        this.button.addEventListener("click", () => this.onButtonClick());
 
+        // add to container
+        this.container = container;
+        container.appendChild(this.button);
 
-	/**
-	 * Called when any value in the property bag has changed. This includes field values, data-sets, global values such as container height and width, offline status, control metadata values such as label, visible, etc.
-	 * @param context The entire property bag available to control via Context Object; It contains values as set up by the customizer mapped to names defined in the manifest, as well as utility functions
-	 */
-	public updateView(context: ComponentFramework.Context<IInputs>): void
-	{
-		// Add code to update control view
-		if(context.parameters.dataToExport.raw)
-		{
-			this.printable = context.parameters.dataToExport.raw;
-		};
-		if( context.parameters.FileName.raw)
-		{
-		this.filename = context.parameters.FileName.raw+".xlsx";
-		};
-		if(context.parameters.ButtonText.raw)
-		{
-			this.button.innerHTML = context.parameters.ButtonText.raw;
-		};
-		if(context.parameters.BackgroundColor.raw){
-			this.button.style.backgroundColor = context.parameters.BackgroundColor.raw;
-		}; 
-		if(context.parameters.TextColor.raw)
-		{
-			this.button.style.color = context.parameters.TextColor.raw;
-		};
-		if(context.parameters.TextSize.raw)
-		{
-			this.button.style.fontSize = context.parameters.TextSize.raw;
-		};
-		if(context.parameters.Font.raw)
-		{
-			this.button.style.fontFamily = context.parameters.Font.raw;
-		};
-		if(context.parameters.ButtonHeight.raw)
-		{
-			this.button.style.height = context.parameters.ButtonHeight.raw + "px";
-		};
-	}
+        // initial render
+        this.updateView(context);
+    }
 
-	private onButtonClick(event: Event): void {
-		var testss = JSON.parse(this.printable);
-		const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(testss);
-    	const workbook: XLSX.WorkBook = {Sheets: {'data': worksheet}, SheetNames: ['data']};
-    	XLSX.writeFile(workbook,this.filename);
-	}
+    public updateView(context: ComponentFramework.Context<IInputs>): void {
+        // refresh data & filename
+        this.printable = context.parameters.dataToExport.raw || "[]";
+        const fileParam = context.parameters.FileName.raw || "export";
+        this.filename = `${fileParam}.xlsx`;
 
-	/** 
-	 * It is called by the framework prior to a control receiving new data. 
-	 * @returns an object based on nomenclature defined in manifest, expecting object[s] for property marked as “bound” or “output”
-	 */
-	public getOutputs(): IOutputs
-	{
-		return {};
-	}
+        // read styles
+        this.defaultFill = context.parameters.BackgroundColor.raw || "#0078D4";
+        this.hoverFill = context.parameters.HoverFill.raw || this.defaultFill;
+        this.pressedFill = context.parameters.PressedFill.raw || this.defaultFill;
 
-	/** 
-	 * Called when the control is to be removed from the DOM tree. Controls should use this call for cleanup.
-	 * i.e. cancelling any pending remote calls, removing listeners, etc.
-	 */
-	public destroy(): void
-	{
-		// Add code to cleanup control if necessary
-	}
+        // text and typography
+        this.button.textContent = context.parameters.ButtonText.raw || "Export";
+        if (context.parameters.TextColor.raw) {
+            this.button.style.color = context.parameters.TextColor.raw;
+        }
+        if (context.parameters.TextSize.raw) {
+            this.button.style.fontSize = context.parameters.TextSize.raw + "px";
+        }
+        if (context.parameters.Font.raw) {
+            this.button.style.fontFamily = context.parameters.Font.raw;
+            this.button.style.fontWeight = "600";
+        }
+
+        // border properties
+        if (context.parameters.borderRadius?.raw) {
+            this.button.style.borderRadius = context.parameters.borderRadius.raw + "px";
+        }
+        if (context.parameters.borderColor?.raw) {
+            this.button.style.borderColor = context.parameters.borderColor.raw;
+            this.button.style.borderStyle = "solid";
+        }
+        if (context.parameters.borderWidth?.raw) {
+            this.button.style.borderWidth = context.parameters.borderWidth.raw + "px";
+            this.button.style.borderStyle = "solid";
+        }
+
+        // apply default fill
+        this.button.style.backgroundColor = this.defaultFill;
+
+        // hover and pressed handlers
+        this.button.onmouseover = () => {
+            this.button.style.backgroundColor = this.hoverFill;
+        };
+        this.button.onmouseout = () => {
+            this.button.style.backgroundColor = this.defaultFill;
+        };
+        this.button.onmousedown = () => {
+            this.button.style.backgroundColor = this.pressedFill;
+        };
+        this.button.onmouseup = () => {
+            this.button.style.backgroundColor = this.defaultFill;
+        };
+    }
+
+    private onButtonClick(): void {
+        try {
+            const data = JSON.parse(this.printable);
+            const worksheet: XLSX.WorkSheet = XLSX.utils.json_to_sheet(data);
+            const workbook: XLSX.WorkBook = { Sheets: { 'data': worksheet }, SheetNames: ['data'] };
+            XLSX.writeFile(workbook, this.filename);
+        } catch (error) {
+            console.error("Export to Excel failed:", error);
+        }
+    }
+
+    public getOutputs(): IOutputs {
+        return {};
+    }
+
+    public destroy(): void {
+        this.button.removeEventListener("click", () => this.onButtonClick());
+    }
 }

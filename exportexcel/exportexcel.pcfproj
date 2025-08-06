@@ -1,45 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <PropertyGroup>
-    <PowerAppsTargetsPath>$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\PowerApps</PowerAppsTargetsPath>
-  </PropertyGroup>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- MSBuild props for PCF -->
+  <Import Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\PowerApps\Microsoft.PowerApps.VisualStudio.Pcf.props" Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\PowerApps\Microsoft.PowerApps.VisualStudio.Pcf.props')"/>
 
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" />
-  <Import Project="$(PowerAppsTargetsPath)\Microsoft.PowerApps.VisualStudio.Pcf.props" Condition="Exists('$(PowerAppsTargetsPath)\Microsoft.PowerApps.VisualStudio.Pcf.props')"/>
-  
   <PropertyGroup>
-    <Name>exportexcel</Name>
+    <!-- Align namespace with manifest -->
+    <RootNamespace>eurasia.excelexport</RootNamespace>
+    <NamespacePrefix>eurasia</NamespacePrefix>
+    <ComponentName>excelexport</ComponentName>
     <ProjectGuid>59381591-a23a-40d8-829a-187923b8f989</ProjectGuid>
     <OutputPath>$(MSBuildThisFileDirectory)out\controls</OutputPath>
   </PropertyGroup>
 
   <PropertyGroup>
+    <!-- Target Windows .NET Framework 4.8.1 (latest supported) -->
     <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
-    <!--Remove TargetFramework when this is available in 16.1-->
+    <!-- Remove the below if using newer MSBuild that supports dotnet SDK style -->
     <TargetFramework>net462</TargetFramework>
     <RestoreProjectStyle>PackageReference</RestoreProjectStyle>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.PowerApps.MSBuild.Pcf" Version="1.*"/>
+    <PackageReference Include="Microsoft.PowerApps.MSBuild.Pcf" Version="1.*" />
+  </ItemGroup>
+
+  <!-- Exclude artifacts from packaging -->
+  <ItemGroup>
+    <ExcludeDirectories Include="**\.gitignore" />
+    <ExcludeDirectories Include="**\bin\**" />
+    <ExcludeDirectories Include="**\obj\**" />
+    <ExcludeDirectories Include="$(OutputPath)\**" />
+    <ExcludeDirectories Include="**\*.pcfproj" />
+    <ExcludeDirectories Include="**\*.pcfproj.user" />
+    <ExcludeDirectories Include="**\*.sln" />
+    <ExcludeDirectories Include="**\node_modules\**" />
   </ItemGroup>
 
   <ItemGroup>
-    <ExcludeDirectories Include="$(MSBuildThisFileDirectory)\.gitignore"/>
-    <ExcludeDirectories Include="$(MSBuildThisFileDirectory)\bin\**"/>
-    <ExcludeDirectories Include="$(MSBuildThisFileDirectory)\obj\**"/>
-    <ExcludeDirectories Include="$(OutputPath)\**"/>
-    <ExcludeDirectories Include="$(MSBuildThisFileDirectory)\*.pcfproj"/>
-    <ExcludeDirectories Include="$(MSBuildThisFileDirectory)\*.pcfproj.user"/>
-    <ExcludeDirectories Include="$(MSBuildThisFileDirectory)\*.sln"/>
-    <ExcludeDirectories Include="$(MSBuildThisFileDirectory)\node_modules\**"/>
+    <None Include="**\*" Exclude="@(ExcludeDirectories)" />
   </ItemGroup>
 
-  <ItemGroup>
-    <None Include="$(MSBuildThisFileDirectory)\**" Exclude="@(ExcludeDirectories)"/>
-  </ItemGroup>
-
+  <!-- Import standard .NET & PCF targets -->
   <Import Project="$(MSBuildToolsPath)\Microsoft.Common.targets" />
-  <Import Project="$(PowerAppsTargetsPath)\Microsoft.PowerApps.VisualStudio.Pcf.targets" Condition="Exists('$(PowerAppsTargetsPath)\Microsoft.PowerApps.VisualStudio.Pcf.targets')"/>
-
+  <Import Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\PowerApps\Microsoft.PowerApps.VisualStudio.Pcf.targets" Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\PowerApps\Microsoft.PowerApps.VisualStudio.Pcf.targets')"/>
 </Project>

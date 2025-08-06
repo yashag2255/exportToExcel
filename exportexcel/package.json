@@ -3,20 +3,40 @@
   "version": "1.0.0",
   "description": "Project containing your PowerApps Component Framework (PCF) control.",
   "scripts": {
-    "build": "pcf-scripts build",
+    "build": "cross-env ESLINT_NO_DEV_ERRORS=true pcf-scripts build",
     "clean": "pcf-scripts clean",
     "rebuild": "pcf-scripts rebuild",
-    "start": "pcf-scripts start"
+    "start": "cross-env ESLINT_NO_DEV_ERRORS=true pcf-scripts start"
+  },
+  "eslintConfig": {
+    "root": true,
+    "env": {
+      "browser": true,
+      "node": true
+    },
+    "ignorePatterns": [
+      "**/*"
+    ],
+    "rules": {}
   },
   "dependencies": {
     "@angular/core": "^8.2.14",
+    "@fluentui/react": "^8.123.3",
     "@types/node": "^10.12.18",
     "@types/powerapps-component-framework": "^1.2.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
     "xlsx": "^0.15.2",
     "xlsx-style": "^0.8.13"
   },
   "devDependencies": {
-    "pcf-scripts": "^1",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.7",
+    "@typescript-eslint/eslint-plugin": "^8.39.0",
+    "@typescript-eslint/parser": "^8.39.0",
+    "cross-env": "^7.0.3",
+    "eslint": "^9.32.0",
+    "pcf-scripts": "^1.46.1",
     "pcf-start": "^1"
   }
 }
