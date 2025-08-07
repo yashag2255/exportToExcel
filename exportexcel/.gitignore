@@ -6,3 +6,12 @@
 
 # MSBuild Binary and Structured Log
 *.binlog
+
+
+node_modules/
+/out
+/bin
+/obj
+*.zip
+*.log
+*.user
